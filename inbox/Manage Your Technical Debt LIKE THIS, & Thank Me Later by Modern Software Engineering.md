@@ -1,0 +1,30 @@
+---
+created: 2025-06-26T12:48:59-07:00
+extracted_from: "[[2025-06-26]]"
+---
+- [Manage Your Technical Debt LIKE THIS, & Thank Me Later - YouTube](https://www.youtube.com/watch?v=Bq8w2fkyDnk)
+	- original def is from Ward Cunningham at the 1992 OOPSLA Conference
+	- bad code is not the same thing as technical debt
+		- bad code: Dave Farley's definition: "code quality is defined by our ability to change it".
+			- it's hard to read and reason about for everyone
+		- technical debt is a mismatch between the design you now realize you need and the one you have
+	- Static analysis tools can identify bad code, but cannot identify technical debt 
+		- unless they also understand your new design
+	- need a strat for when to refactor
+	- Strategy 1: rewrite from scratch
+		- we are trained to develop new code
+		- sometimes biz wants what feels like a totally different product
+		- Ship of Theseus
+			- replacing plank by plank
+	- Strategy 2: Cleaning Crew
+		- hotspot analysis
+			- refactor the code that is both complex and changes often
+	- Strategy 3: Gen AI Tools
+		- so far, Gen AI tools aren't great at refactoring
+		- in one study, the tools only refactored correctly in 37% of examples
+		- gen ai tools work at the level of the text in your code--that's what a LLM does
+			- refactoring tools must understand the programatic structure of your code and translate between that and text
+	- Strategy 4: Tidy First
+		- make cleaning and refactoring a normal part of working with the code
+		- many developers have no training on how to refactor
+		- guidelines for when

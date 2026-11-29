@@ -1,0 +1,21 @@
+---
+created: 2025-09-18T08:52:21-07:00
+title: NPM left-pad incident
+---
+- This came up in a meeting so I looked it up. It's crazier than I remember.
+- In March of 2016, Azer Koçulu unpublished all 273 NPM packages he had published, including the `left-pad` package
+- `left-pad` was a dependency (direct or transitive) of a crap ton of packages, and used by a bunch of companies, including some really big players
+	- Babel
+	- React
+	- Facebook
+	- Spotify
+	- Netflix
+- prompted by trademark issues
+	- one of his packages was called `kik` and the messenger service of the same name threatened sending lawyers after him to enforce the trademark
+	- NPM eventually transferred ownership of the package name to kik interactive
+	- Azer didn't like what he considered corporate bullying and decided to leave the NPM platform
+		- NPM helped him with a script that would delete all 273 of his packages
+		- he ran it. chaos ensued.
+- NPM had to manually re-publish it, and then removed the ability to unpublish a package more than 24 hours old if they were a dependency in at least one other package
+- references
+	- [npm left-pad incident - Wikipedia](https://en.wikipedia.org/wiki/Npm_left-pad_incident)

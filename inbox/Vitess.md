@@ -1,0 +1,39 @@
+- Scalable Mysql
+	- Replication
+	- Sharding
+- original developed at YouTube, now managed by PlanetScale
+- a [[Keyspace]] is logical database
+	- a [[Keyspace Shard]] is a shard within that database
+- [[vtctl]]
+
+## Raw notes from meetings and shit
+
+- 3 planes
+	- Kubernetes
+	- MySQL itself
+		- replication, HA strategy
+		- do lots of switching of primaries and replicas
+	- Vitess to manage MySQL and handle sharding
+		- Shard based on PortalID
+- Vitess side
+	- puts process called `vttable` in front of MySQL
+	- has connx pooling
+	- puts process called `vttable` in front of MySQL
+	- has connx pooling
+	- `vtgate` is essentially a load balancer
+		- load balancing
+		- sharding
+		- query rewriting
+			- mostly small optimizations
+	- Vitess can only access a subset of valid MySQL queries
+		- all queries that can run on Vitess can run on MySQL but not necessarily vice versa
+	- each vtgate has a pod and corresponding service
+	- Vitess overloads the terms "primary" and "replica"; mostly corresponds to same MySQL terms
+		- Vitess is a bit stricter e.g. you cannot write directly to a replica
+		- lives in "Topology" store, backed by Zookeeper
+		- UI: https://vitess-control.hubteam.com/app/shard?shard=0&keyspace=Orion
+			- anything not sharded will say "shard 0"
+		- #Terms "reparent" = graceful failover to replica
+	- `vitamins` keyspace is for testing
+	- storage handled with PersistentVolumeClaims
+	- `LIMIT OFFSET` can cause a full table scan

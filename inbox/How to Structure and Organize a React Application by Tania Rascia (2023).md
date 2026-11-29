@@ -1,0 +1,31 @@
+---
+created: 2025-09-30T13:33:48-07:00
+day: "[[2025-09-30]]"
+url: https://www.taniarascia.com/react-architecture-directory-structure/
+---
+- assumed stack
+	- react
+	- redux
+	- react router
+	- styled components
+	- jest, react testing library
+		- side by side with code rather than separate `tests` folder
+	- story book (optional)
+	- webpack
+- setup aliases for easier imports (e.g. `@assets` -> `src/assets`)
+- `/src`
+	- `/assets`
+	- `/components`
+	- `/services`
+	- `/store`
+	- `/util`
+	- `/views`
+- components folder 
+	- group by type - forms, tables, buttons, layout
+		- keep css and storybook stuff next to the component's js file
+	- put `index.js` the group level to re-export all components in that group for easier importing in other modules
+- might be able to swap store for query
+- view folder rather than `components/pages`
+	- can next views if that makes sense
+	- clarifies scope of use for things in this folder
+	- tells something about structure of app just from folder structure

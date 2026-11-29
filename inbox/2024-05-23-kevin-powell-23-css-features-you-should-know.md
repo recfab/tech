@@ -1,0 +1,90 @@
+---
+created: 2024-05-23T10:15:31-07:00
+url: https://www.youtube.com/watch?v=opHu7HvFM60
+title: 23 CSS features you should know (and be using) by now by Kevin Powell ft. Adam Argyle
+---
+# 23 CSS features you should know (and be using) by now
+
+- [[Kevin Powell]], joined by [[Adam Argyle]]
+- the video description has a listing of each feature covered and a link to a codepen for each of them
+- `:focus-visible`
+	-  let's you have different focus rules for mouse vs keyboard
+	- `:focus` will trigger on mouse interaction
+	- `:focus-visible` triggers only on keyboard
+- `:focus-within`
+	- triggers e.g. on a fieldset when a form element in that fieldset has focus
+- `@media(hover)`
+	- not all devices support hover
+	- this lets you target only devices that do
+	- there is also `any-hover`
+- `fit-content(width)`
+	- context: `display: grid`
+	- function
+	- the argument is basically a max width
+- `object-fit:cover`
+	- ensures the image will maintain aspect ratio when resizing parent element
+- `aspect-ratio: x / y`
+	- there is a library called "Open Props" that has some predefined ones, e.g. TV ratios
+	- useful with iframes if you need to embed a video or something
+- `accent-color`
+	- style the color of form elements without having to create a custom control
+	- is dark/light mode aware
+- `caret-color`
+	- colors the blinking cursor in e.g. a text input
+	- Adam often matches this to `accent-color` and the highlight color
+		- not sure if highlight color is a property or a common way of doing things
+- `border-image`
+	- lets you do e.g. a `linear-gradient` over an element with a background image already
+	- their example `.overlay { border-image: fill 0 linear-gradient(#0003, #000); }`
+	- kind of like box shadow, can have it paint outside
+- `scroll-padding`
+	- adds padding to the scroll top so that your `sticky` menus don't overlap the thing your are trying to interact with
+	- for the scroll container
+	- there is also `scroll-margin`
+		- which is for the children of the scroll container
+- `scroll-snap`
+	- scroll snapping for full viewport elements, e.g. a slide show
+	- on parent, example: `scroll-snap-type: y mandatory`
+		- mandatory is what you often want
+		- there is also `proximity`
+	- on children:
+		- `scroll-snap-align: start`
+		- `scroll-snap-stop: always`
+	- handy on touch devices
+- `overscroll-behavior: contain`
+	- useful in a dialog with scrolling within the dialog
+	- by default, scroll events will bubble up to parent elements
+- `gap`
+	- when you need consistent spacing
+	- works with `grid`, `flexbox` and `columns`
+	- parent-owned, rather than child-owned
+	- often, but not always a replacement for margins
+- `columns`
+	- columns define a max number of columns
+	- `column-rule` is a decoration between columns
+- bonus: `text-wrap: pretty`
+	- Adam: "I see an orphan on your last paragraph. If you give your paragrphs `text-wrap: pretty` deos that go away?" ... "Yeah it did"
+	- it changed the layout slightly of the third column from the columns example.
+	- "orphan" seems to mean when there is only one word on the last line
+- `filter: drop-shadow()` vs `box-shadow`
+	- same arguments for each
+- `transform: matrix3d()`
+- `backdrop-filter`
+	- generally, have background color, somewhat transparent
+	- useful for the "glass morphism" style
+	- can for example, blur the background
+- `:any-link`
+	- only selects elements that are full links and will skip anchors without href, or only fragment identifiers
+- `:empty`
+	- the example is task list with a `ul` with padding and background and such, with `li`s inserted dynamically
+- `:first-child` and `:last-child`
+	- for example, a bunch of `li`s with a line between each item could be implemented using by setting the bottom border of the `li`s, except for the last one
+	- related: `:first-of-type` and `:last-of-type`
+- `list-style-type`
+	- let's you change bullets to otehr stuff
+	- you can define your own using `@counter-style <style-name>`
+- `inset`
+	- kind of a inverse margin
+	- same syntax
+	- nice way to center things
+

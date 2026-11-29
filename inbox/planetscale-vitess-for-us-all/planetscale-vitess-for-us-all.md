@@ -1,0 +1,155 @@
+---
+tags:
+  - SourceNotes
+title: Vitess for us all by Deepthi Sigireddi of Planetscale (2023)
+---
+# Tech Talk - Vitess for us all
+
+- https://planetscale.com/media/vitess-for-us-all-recording
+- orig: aug 22, 2023
+- ![[Screenshot 2023-09-19 at 8.18.55 AM.png]]
+- started at youtube in 2010
+- CNCF in 2017
+- "graduated project" of CNCF in 2019
+- [[areas/recfab-net/inbox/MySQL]] created in 1995
+- Solves these problems at data layer
+	- perf 
+	- scalability
+	- reliability
+- apache 2.0 license
+- golang
+	- golang's concurrency primitives help here
+- youtube split into multiple phys dbs
+- vitess abstracts over that to provide a single logical db
+- gprc and mysql client
+- mysql and percona distributions
+- 5.7 EOL soon => vitess will drop support for it also
+- Check list of adopters on homepage
+	- Slack
+	- github
+	- HubSpot is listed also
+- feature groups: dev features and manager features
+- developer features
+	- compat with popular frameworks
+	- conn pooling
+	- online schema changes
+	- mat views
+	- real time rollups
+	- change data capture
+- management features
+	- query consolidation
+		- caches identical queries over particular timeframe and only sends a handful to actual db
+	- hot row protection
+		- 
+	- backups
+	- sharding
+	- HA
+	- auto failovers
+	- data migrations
+- sharding
+	- apparently popularized by ultima online
+	- partition key
+- application sharding = each app connects to a particular server
+- vertical sharding = unrelated tables, colocate certain subsets (in vitess, these are keyspaces)
+- horiz sharding = splitting a table across servers
+	- this just sounds like actual sharding. app and vert sharding do not sound like sharding to me
+- why shard
+	- perf / management
+- when
+	- reaching hardware limits
+	- perf
+	- time to recover
+- recommendation
+	- 256 GiB shards
+		- allows backup and restore in 15 minutes
+- Concepts
+	- keyspace = logical database
+		- 1 primary and 2 replicas across 2 shards = 6 phys dbs
+	- keyspace ID
+		- usually hex value between 0x00 and 0xFF
+	- sharding scheme aka Vindex
+		- e.g. hash
+	- shard
+		- partition of the data
+	- cell (vitess term)
+		- failure domain
+			- e.g. data center
+			- e.g. rack in data center
+			- e.g. AZ in aws
+		- help design deployment for disaster recovery
+		- idea is don't store primary and replica in same failure domain
+- Sharding schemes
+	- builtin
+		- ident
+		- hash - give good distribution
+			- good for number columns
+		- xxhash - for string columns
+		- numeric
+		- etc
+	- custom
+		- any function
+- architecture
+	- ![[Pasted image 20230919091122.png]]
+	- vttablet
+		- sidecar
+		- lives on same hardware as mysql
+		- talks to mysql through a socket
+		- manages all connections to mysql
+		- can config with conn pools
+	- apps talk to vtgate as clients
+	- vtctld
+	- vtorc
+		- if primary goes down, will reparent
+		- if replica does down, tries to repair
+	- vtadmin
+		- web mgt interface
+- transparent query routing
+	- vtgate knows the keyspaces and whether they are sharded or unshared
+		- if sharded, it knows the sharding scheme
+	- capable of sending query to mullt tablets and consolidating results
+- choosing a sharding key
+	- uniqueness
+	- cardinality
+		- want to choose high cardinality column
+		- low cardinality => imbalanced shards
+	- entity grouping
+		- want related data on same shard
+- shard mgt workflows
+	- `MoveTables` -> Vertical sharding
+	- `Reshard` -> Hori shadring
+	- change sharding key
+	- move to new vitess cluster
+- planetscale
+	- "serverless database"
+		- i.e. _you_ don't have to worry about provisioning the servers
+		- db as a service
+		- takes seconds
+	- history
+		- founded in 2018 after vitess donated to cncf
+		- provide vitess in the cloud
+		- prev users had to go through multi year project ot migrate to vitess
+		- goal of planet scale is make vitess available to everyone
+		- v1 GA 2019
+			- focused on dbas
+		- Serverless GA 2021
+			- focuses on devs
+		- founding CEO (missed the name) was one of orig devs of vitess
+	- steward of vitess oss project
+		- community 
+		- support
+		- ux
+		- dx
+	- functionality powered by vitess
+		- managed schema changes aka deploy requests
+		- query insights
+			- vtgate generates the raw data for this
+			- put through kafka queue
+			- show people most frequent and slowest queies and provides recs
+		- boost (she just gave the name here. i should look it up)
+- q&a
+	- usage for data lakes? (esp in context of AI)
+		- rdbms isn't the right choice for all data
+		- db market is huge
+	- mariadb compat?
+		- significant changes in mariadb broke the compat
+		- do support pulling in the data from mariadb

@@ -1,0 +1,6 @@
+- https://www.sphinx-doc.org/en/master/man/sphinx-build.html
+- Extension mechanism: Roles & Directives
+	- Provided by Sphinx ([Directives](https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html) in Sphinx Manual)
+		- `{toctree}` directive
+	- Provided by MyST ([Myst only roles](https://myst-parser.readthedocs.io/en/latest/syntax/roles-and-directives.html#myst-only-roles) in Myst docs)
+		- `{sub-ref}` role

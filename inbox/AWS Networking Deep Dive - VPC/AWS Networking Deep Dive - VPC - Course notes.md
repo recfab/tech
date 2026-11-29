@@ -1,0 +1,143 @@
+# Course: AWS Networking Deep Dive: VPC
+
+## Design requirements and example scenario
+
+- web frontend (`www1`) must be internet accessible via IPv4 and IPv6
+- Database instance (db1) must reside on different subnet and not be internet accessible
+	- should have outbound-only access to IPv4 and IPv6 internet
+- Charleston office must have VPN access to db1
+- Atlanta and Charleston offices must be connected via VPN
+- Scalable to enable growth
+
+## Module: Creating secure and scalable VPCs
+
+- why separate VPC for components that must eventually communicate?
+	- Security: isolate instances from
+		- internet
+		- other instances
+		- on-prem networks
+	- Scalability
+- ==the default is (usually) the enemy==
+	- Amazon doesn't force you to make decisions about every aspect of your VPC
+	- **do not** let AWS choose the AZ for you
+- each VPC gets default route table
+	- implied router
+	- gatekeeper of traffic
+- always give your resources a descriptive name
+- Elastic Network Interface
+- Elastic IP Address
+	- allow instances to keep same IP across restarts
+- VPC tenancy - default or dedicated
+	- "Dedicated" means it runs on dedicated hardware => expensive
+- VPC and subnets enforce a hierarchy
+	- vs on-prem where can create any IP scheme you want
+- Routing is destination based
+	- `0.0.0.0/0` is a wildcard, which will match any route not explicitly in the route table
+	- `::/0` is the IPv6 wildcard
+- in ENI, assoc EIP with private IP of instance
+- assoc keypair with instance
+- `route` command gets the route table of the instance when you ran the command
+- Private VPC - "shared VPC"
+	- db subnet (want VPCs in same AZ)
+	- db1 instance
+- VPC peering allows comm between VPCs
+- subnets have exactly one route table
+- route table can `<target>` mult types of resources
+- VPC Peering Connection (PCX)
+	- for instance in one VPC to connect to instance in another VPC
+	- need PCX in each VPCs route table
+	- requester and approver
+		- allow connecting to VPC in another account
+		- route src can be one IP or CIDR block
+	- Limitations
+		- inter-region peering only supports IPv4
+		- Peered VPCs must not have overlapping CIDR blocks
+		- cannot use other resources in peered VPC
+- [-] https://benpiper.com/invalid-vpc
+- Advice: plan peering connections before defining any VPCs
+- ==NAT==
+	- When create a RTB, there is automatically a route with CIDR of VPC with "local" as target
+		- local ~= placeholder for every implied router in the VPC
+		- Amazon provides AMI that is preconfigured with NAT rules
+		- or: can use NAT Gateway target
+- Use `nat1` instance as a [[Bastion Host]]
+	- SSN -> nat1, then from nat1, SSH -> db1
+- NAT Gateway vs NAT Instance
+	- can use instance as a bation host
+	- Gateway = highly available => expensive
+		- $30/mo vs <$10 for an instance
+
+### Transit VPC
+
+- "lets you connect multiple vpc and multiple remote sites in a scalable way"
+- make AWS netowrk scalable and minimize # of vpn connections you have to maintain
+- can act as a hub, avoid geometric growth of VPN connections
+
+![[AWS Networking Deep Dive - VPC 2023-05-11 14.43.39.excalidraw]]
+- Transit VPC must be backed by virtual router instance (e.g. Cisco Services Router or Juniper VFRX)
+- cannot use transitive routing with PCX but can with VPN connections
+	- using VPN allows transitive VPC and other VPCs to reside in different regions
+- static routing - not scalable
+- [[Border Gateway Protocol]] (BGP) - scalable
+- We'll use BGP AS 65,000
+	- AS = Autonomous System
+- Virtual Private Gateway (VGW)
+	- enable route propogation
+- Packet Sniffing in AWS
+	- traffic mirroring
+		- source: ENI
+		- Target: ENI or NLB
+		- mirror filter
+		- traffic mirroring session
+- Transit VPC should not be an afterthought
+- monitoring a VPC
+	- there **no visibility** into underlying physical infra
+	- Flow logs
+		- 14 fields
+		- one record per flow in ~10 minute window
+		- time in Unix Epoch time
+	- store in cloud watch logs or S3
+	- does not capture all traffic
+	- not real time
+- Advantages of CloudWatch logs
+	- queries are fast and easy
+	- create metric filters
+		- extract -> CloudWatch metrics
+	- correlate with other logs
+- Advantages of S3
+	- can use "Athena" on logs
+	- much cheaper
+	- port scanning- check many ports form same source port
+	- CloudWatch insights
+	- Athen - use SQL-like lang to query logs
+		- CloudWatch Insights and Athena have some functional overlap
+- CloudHub
+	- connect multiple on-prem Networks via single Virtual Private Gateway
+	- not a replacement for Transit VPC
+- use diff BGP number on each router
+- "Customer Gateway" (CGW)
+- CGW -> VPG
+- BGP = dynamic routing
+	- propagate to other routers in VPC
+- CloudHub purpose
+	- allow replace full mesh of VPN connections with hub/spoke without loss of resiliency
+- IPv6
+	- relatively new to AWS
+	- new protocol, not an upgrade to IPv4
+	- **be careful** - easy to expose to internet if don't know what doing
+	- must have IPv4 CIDR block on VPC/subnet prior to adding IPv6 to it
+	- There are no private addresses & no NAT
+		- Q. is this an IPv6 thing, or IPv6 on AWS thing?
+	- Egress-only internet gateway
+		- allow outbound only IPv6 traffic to the internet
+- Gateway comparison
+	- Internet gateway
+		- inbound/outbound
+		- IPv4
+	- NAT Instance or Gateway
+		- outbound only
+		- IPv4
+	- Egress-only internet gateway
+		- outbound only
+		- IPv6
+	- only some instance types support IPv6

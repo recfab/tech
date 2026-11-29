@@ -1,0 +1,9 @@
+filters:
+  and:
+    - file.hasTag("Java/Annotations")
+views:
+  - type: table
+    name: Table
+    order:
+      - file.name
+      - title

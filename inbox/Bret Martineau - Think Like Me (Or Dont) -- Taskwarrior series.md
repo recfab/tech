@@ -1,0 +1,55 @@
+### Bret Martineau - Think Like Me (Or Don't) - Taskwarrior series
+- [Sexy Task Management (for freelancers or remote workers in 2019 and beyond) - YouTube](https://www.youtube.com/watch?v=N0IDWHio5qk&list=PLDbCr4bKmB2ll9wBIUlVs4WdXPsA6GYlR) (first in a series about TaskWarrior)
+	- parent series: "Think like me (or don't)"
+	- Task take as long as they take
+	- Multitasking isn't real - you can only do one thing at a time
+	- priority should be defined by a set of rules - sometimes this is set by someone else
+	- This guy is a freelancer so his example is geared towards that
+	- first, list our your clients and list how much they are worth to you
+		- for example, client 1 is billed at $50/hour for about 10 hours per month
+		- another client might be project based
+	- give each client a score
+		- 1 - love everything about it
+		- 2 - don't love it, don't hate it
+		- 3 - something about the project you don't like
+	- use that score to prioritize your task list based on the client that task is for
+	- start at the top of the list and work your way down
+	- give yourself windows where you don't accept new tasks (he calls these sprints, like in scrum)
+- [Taskwarrior is better than EVERY task management system (also it's FREE forever) - YouTube](https://www.youtube.com/watch?v=1E2spFqeruo&list=PLDbCr4bKmB2ll9wBIUlVs4WdXPsA6GYlR&index=2)
+	- second video in that series
+	- he splits his terminal window into panes and he uses bash scripting to automatically refresh those panes
+		- `while true; do clear && <whatever> && sleep 360`
+	- the config file has an urgency section where you can specify an urgency coefficient based on your rules (e.g. based on tags) between 1-10 (not sure if this range is required by TW or just what he uses)
+		- for example, this sets the StayAhead (one of his clients, I think) tag urgency coefficient to 10: `urgency.uda.tag.StayAhead.coefficient=10`
+		- or to set blocking tasks to 2: `urgency.blocking.coefficient=2`
+	- he uses tags for the client
+- [Taskwarrior will prioritize your tasks for you! - YouTube](https://www.youtube.com/watch?v=Y5nWB9OSfzU&list=PLDbCr4bKmB2ll9wBIUlVs4WdXPsA6GYlR&index=3)
+	- third video in that series
+	- he takes the clients, in order based on the process from the first video and gives them a decreasing coefficient for each one, starting at 10 with step 2
+- [More Taskwarrior Magic - YouTube](https://www.youtube.com/watch?v=8ECTOOWy9RY&list=PLDbCr4bKmB2ll9wBIUlVs4WdXPsA6GYlR&index=4)
+	- 4th video
+	- he uses tmux to setup his panes
+	- ctrl-b is the "Hey tmux" hotkey
+	- dude makes 6-7 minute long videos with 2 minute intros (usually showing his dogs), and 2 minutes of actual content, then outro....
+- https://www.youtube.com/watch?v=f_Be0CUVvA4&list=PLDbCr4bKmB2ll9wBIUlVs4WdXPsA6GYlR&index=5
+	- 5th video
+	- timewarrior - timew command
+	- taskwarrior has some time tracking - `task 1 start`
+	- timewarrior and taskwarrior are not integrated but you can integrate them yourself using taskwarrior hooks
+		- https://raw.githubusercontent.com/GothenburgBitFactory/timewarrior/dev/ext/on-modify.timewarrior
+	- `timew summary`
+- [Use Taskwarrior EVERYWHERE!! - YouTube](https://www.youtube.com/watch?v=lEP7dvMUMSY&list=PLDbCr4bKmB2ll9wBIUlVs4WdXPsA6GYlR&index=6)
+	- 6th
+	- this is about syncing across devices 
+		- this series is from 5 years ago, so it's presumably based on taskwarrior 2.
+		- taskwarrior 3 is the newest (released sometime in the last year, I think) and there are some incompatibilities due to changing the storage format from plaintext to sqlite. It also no longer supports task server
+	- termux and termius - mobile apps for terminals, I guess
+	- freecinc.com - hosted taskserver
+		- follow instructions to configure
+		- task sync init
+- [Taskwarrior Project Templates? Yes Please! - YouTube](https://www.youtube.com/watch?v=I_BGFK6XA4k&list=PLDbCr4bKmB2ll9wBIUlVs4WdXPsA6GYlR&index=8)
+	- 7th
+	- have a repeatable process/system
+	- make a script with the relevant task commands
+	- can setup deps by extracting the ID from the output
+		- `grep -o -E '[0-9]+'` to get the ID

@@ -1,0 +1,66 @@
+# DigitalOcean Webinar: VPCs
+
+- related
+	- [[DigitalOcean]]
+	- [[VirtualPrivateCloud]]
+
+
+presented by Rafael Rosa
+
+- evolution of private networks
+- can create mult vpcs in each region
+- default range = `/20` = ~4,000 droplets
+- creating
+	- region
+	- private IP range (autogen or manual)
+	- name
+	- description (optional)
+- there are reserved IP addresses in network
+- there is a default VPC per region
+- cannot move resources between VPCs
+- use cases for multiple VPCs
+	- environment isolation
+	- tenant isolation
+		- limit blast radius
+- load balancers can operate on tags, e.g. have two droplets with `webserver` with LB in front and add another => auto. picked up
+- projects and VPCs are not the same thing
+	- projects are a collection of resources but does not provide isolation
+- LBs have Let's Encrypt integration
+- Internet gateway
+	- security auditing, ...
+	- is a droplet that is configured properly
+		- NAT
+	- Can only talk to the web through the gateway
+	- there is a guide in the docs for setting this up
+- limitations of VPCs
+	- VPCs are isolated to a single region
+		- because cannot guarantee connections since are in diff buildings
+			- => do not have same redundancy as within a data center
+	- cannot migrate resources between VPCs
+		- except: droplets via snapshot/restore & DBs (via settings tab)
+	- cannot route between subnets
+	- IP ranges cannot overlap within same account
+	- some addresses are reserved
+		- `x.x.x.1`
+		- network ID
+		- broadcast ID
+- bandwidth billing
+	- public IP / traffic counts towards allowance
+		- allowance is very generous
+		- private IP -> does not count towards allowance
+	- if you have lots of traffic between droplets, use VPC so it uses private IP
+	- there is a bandwidth calculator website
+	- there is a trust center website
+- Q&A
+	- droplet = virtual machine
+	- multi-region apps require planning
+		- LB has to live in a region
+		- DO does not have a DNS LB solution
+	- gateway sizing
+		- start small
+		- can use as a bastion host
+	- can use firewalls
+		- sources are just IP ranges
+	- LB price = $10/mo
+	- VPC is a free feature
+		- only pay for resources you use

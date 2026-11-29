@@ -1,0 +1,69 @@
+---
+url: https://www.youtube.com/watch?v=LcJKxPXYudE
+title: Microservices are Technical Debt - YouTube
+---
+- NeetCodeIO is the channel. The creator is [[NavdeepSingh]]
+- interview with [[MattRanney]] who is an engineer at [[DoorDash]]
+- DoorDash transitioned from python monolith to microservices and back and wrote a blog post about that
+	- Navi made a video about this post [Microservices Gone Wrong at DoorDash - YouTube](https://www.youtube.com/watch?v=rVBtZH8vB9E)
+	- [[MattRanney]] saw that video and reached out
+- Google has been doing this a long time, but cannot necessarily apply what Google does to anywhere else
+- Why would you migrate monolith to microservices? or why introduce network calls in favor of function calls?
+	- company/dev team gets bigger
+	- scaling of the traffic is often not the actual issue
+		- there are high scale monoliths
+	- more likely, teams step on each other during rollout (not while writing code)
+		- modern software is never turned off => make changes slowly (multiple hour long rollout)
+		- next step: release train
+			- but what if you ship a bug, then you have to roll the whole thing back
+		- Matt argues that this is THE REASON to break into services
+- Navi: GoogleCloud is really one giant SPA
+	- they eventually made it deployable in independent units for the purpose of developer productivity
+- "DoorDash did not have the luxury of this careful analysis"
+	- Suddenly got way more traffic during the pandemic
+		- required dramatic increase in velocity
+- Matt: "I think microservices are technical debt"
+	- they help at first
+	- Once it's running is a different story
+	- Theory talks about loose coupling and says that if everything has to be up you have a distributed monolith
+	- Matt believes most people make one unless they are aggressive in fault tolerance.
+		- Nice ideal, unlikely to implement properly
+	- You are borrowing against other peoples productivity in the future
+		- especially when a new feature requires changes to multiple services
+		- those kinds of changes become expensive, but there there isn't much incentive to clean up that code
+- His colleague ChrisMeiklejohn (https://christophermeiklejohn.com/) calls Microservices a "socio-technical problem"
+	- Ship it now, worry about next year next year
+	- https://christophermeiklejohn.com/publications/cmeiklej_phd_s3d_2024.pdf
+- [What Comes After Microservices? • Matt Ranney • YOW! 2016 - YouTube](https://www.youtube.com/watch?v=zf5HH1BPN4o)
+- if they are using the same data store, you're back to a monolith, and sometime that's actually faster
+	- we don't have infinite time
+	- Theory says that microservices should never share databases
+- The technical problem is that software resists being changed by multiple people at once
+- Errors in a call graph end up paging the entire call chain, upstream
+	- Navi: false alarms => the boy who cried wolf
+	- Uber has a tool that tells you whose fault it really is
+- Matt: DoorDash had to go microservices because they couldn't go any faster otherwise
+	- you can move faster at first by breaking stuff up
+	- DoorDash now has like 500 services
+		- 100 used just to place an order
+	- it was definitely worth it. it solved the problem at the time, allowing the company to grow
+- Advice: use as few as possible
+	- split when you are stepping on each other
+	- not based on DomainDrivenDesign ideas
+		- The average fanout when you hit the DoorDash frontend, you make on the order of 1000 rpcs
+- Navi asks about essentially whether programmers cargocult certain ideas
+	- brings up example of one of his own applications where he had zero or just a few unit tests and it saved him tons of time in development
+		- Matt: "tests have a way of making some changes harder" => have to rewrite a bunch of these tests
+		- People write around the problem. i.e. keep the test suite running, vs having the right architecture
+		- Test coverage doesn't measure "assertion quality"
+	- Matt: "it's hard to give people a framework for when they should question these dogmatic ideas"
+		- you eventually get a feel for it
+- Matt's Hot takes
+	- like Golang because it has fewer features and makes you think about your application carefully. especially for large teams.
+	- we should build frameworks with a different set of trade offs than Monolith vs A Million Network calls
+		- Google has ServiceWeaver which is a good step
+		- We shouldn't have to choose
+- Matt's Advice for other programmers
+	- Read and write a lot of software
+	- don't be satisfied with just using a library. understand what's in it. read the deps.
+	- Good is contextual.

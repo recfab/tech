@@ -1,0 +1,33 @@
+---
+created: 2025-01-30T09:41:01-08:00
+extracted_from: "[[2025-01-29]]"
+---
+- https://c4model.com/abstractions/software-system
+	- "A software system is the highest level of abstraction and describes something that delivers value to its users, whether they are human or not."
+	- often the boundary of a system is a single team
+- https://c4model.com/abstractions/container
+	- "something in which components live"
+	- an application or a data store or executable
+		- even a shell script could be a contain
+	- examples
+		- server side web app
+		- client side web app
+		- client side desktop app
+		- mobile app
+		- server side console app
+		- serverless function
+		- file system
+		- shell script
+	- "A container is essentially **a runtime boundary around some code** that is being executed **or some data** that is being stored."
+	- managed containers like RDS or S3 are still containers (the indiv database and bucket would be the container)
+		- if it's transparent, you could leave it out
+- https://c4model.com/abstractions/component
+	- "The word “component” is a hugely overloaded term in the software development industry but, in the C4 model, **a component is a grouping of related functionality encapsulated behind a well-defined interface.**"
+	- C4 focuses on "runtime units", not "organizational units"
+		- focus on what's important for understanding the architecture of the system
+		- in their vet clinic app example, the components might be the Spring Boot Controllers, Spring Service and Spring Repositories, but the incidental stuff like external libraries, as well as the data the component operates on, would not be
+- https://c4model.com/abstractions/code
+	- everything else, duh
+- https://c4model.com/abstractions/queues-and-topics
+	- related to the surprising examples in the containers doc, above
+	- Rather than a Message Bus mechanism (e.g. SQS, SNS) being a container, the individual message queue would be the container

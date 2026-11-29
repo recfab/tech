@@ -1,0 +1,39 @@
+---
+created: 2025-05-23T10:20:10-07:00
+title: React is the last framework by Theo - t3.gg (2025)
+url: https://www.youtube.com/watch?v=P1FLEnKZTAE
+---
+- Cars metaphor
+	- all of our infra is built around cars
+		- before that, it was all built around horses
+	- even if all new cars were 30% narrower, the streets won't change
+	- you can change things inside the car
+		- but you cannot change how the car interfaces with the world around it
+- The car is React
+- React won
+	- there are other frameworks, sure
+	- but React is now in the "No one ever got fired for using BLANK" status
+- how impacts AI
+	- There is a shit load
+	- React has a strong ecosystem
+		- problems are very googleable
+	- The AI has already decided for us
+		- e.g. Laravel has fewer examples precisely because it gives you more. If you have a problem, the answer is right there in the docs, so there are fewer blogs and projects and whatever
+		- most data that ai trains on is React and it will generate React syntax randomly even outside of a react project
+			- they default to React TypeScript
+		- e.g. Solid.js takes the lessons from React and improves on them
+			- because it looks so much like react, AI can't tell the difference
+			- "this makes it impossible to compete"
+			- "You aren't trying to compete with the car anymore: you are trying to compete with the street"
+			- React is the car; the data is the street
+		- models aren't updated in real time, and even if they were, new training data is competing with the old training data so it doesn't learn about new ways to solve the problem.
+- The React Compiler means the syntax is unlikely to change much in the future. 
+	- is basically an automatic memo-izer
+		- code can becomes simpler because the compiler handles the complicated bits automatically.
+	- there is too much existing React code for Meta to change the syntax fundamentally
+	- instead, the changes will be in the compiler
+- "Python is a bad language and a worse ecosystem"
+	- yet it's the default language in certain areas and continues to grow every year
+	- "Being good doesn't matter anymore" (It never did. Worse is better)
+		- Python 2 stuck around for 10 years after Python 3 came out.
+		- Python 3 will never happen again

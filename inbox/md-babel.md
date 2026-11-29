@@ -1,0 +1,7 @@
+- A markdown equivalent to [[org-babel]]
+- website: [md-babel: Executable Markdown code blocks and spreadsheets](https://md-babel.org/)
+- github org: [md-babel · GitHub](https://github.com/md-babel)
+	- cli: [GitHub - md-babel/swift-markdown-babel: Markdown Rendering and Execution Pipeline](https://github.com/md-babel/swift-markdown-babel)
+	- vscode: [GitHub - md-babel/vscode-md-babel: Execute Markdown code blocks for literate programming and image generation](https://github.com/md-babel/vscode-md-babel)
+	- emacs: [GitHub - md-babel/md-babel.el: Markdown Babel Client: Execute code block at point](https://github.com/md-babel/md-babel.el)
+- 

@@ -1,0 +1,62 @@
+---
+created: 2024-07-17T16:43:18-07:00
+title: Jakarta Server Pages
+tags:
+up: "[[Java]]"
+---
+- https://www.geeksforgeeks.org/introduction-to-jsp/
+	- JSP uses JIT compilation to turn the `.jsp` into a `.java`
+		- therefore, the first request after a change will be slightly slower than subsequent requests
+	- 3-Tier architecture
+	- Tomcat has built in JSP support
+- https://www.tutorialspoint.com/jsp/jsp_standard_tag_library.htm
+	- JSTL = JSP - Standard Tag Library
+	- Core Tags
+		- `<%@ taglib prefix = "c" uri = "http://java.sun.com/jsp/jstl/core" %>`
+	- Formatting tags
+		- `<%@ taglib prefix = "fmt" uri = "http://java.sun.com/jsp/jstl/fmt" %>`
+	- SQL Tags
+		- `<%@ taglib prefix = "sql" uri = "http://java.sun.com/jsp/jstl/sql" %>`
+	- XML tags
+		- `<%@ taglib prefix = "x" uri = "http://java.sun.com/jsp/jstl/xml" %>`
+	- JSTL Functions
+		- `<%@ taglib prefix = "fn" uri = "http://java.sun.com/jsp/jstl/functions" %>`
+- https://www.tutorialspoint.com/jsp/jsp_syntax.htm
+	- `<% ... %>` for code fragments
+	- `<%! ... %>` for variable declarations
+	- `<%= ... %>` for expressions to include in output
+	- `<%-- This is JSP comment --%>`
+- https://www.tutorialspoint.com/jsp/jsp_directives.htm
+	- `<%@ directive attribute="value" %>` for directives
+		- `page`
+		- `include`
+		- `taglib`
+- https://www.tutorialspoint.com/jsp/jsp_actions.htm
+	- JSP Actions = `<jsp:` prefix
+	- Common attributes
+		- `id`
+		- `scope`
+			- one of
+				- `page`
+				- `request`
+				- `session`
+				- `application`
+			- defined the lifecycle
+	- `<jsp:setProperty/>`
+		- modify properties of JavaBeans defined by `<jsp:useBean/>`
+- https://www.tutorialspoint.com/jsp/jsp_implicit_objects.htm
+	- basically pre-defined variables
+	- There are 9 implicit objects
+		- `request`
+		- `response`
+		- `out` 
+			- instance of `javax.servlet.jsp.JspWriter` which is similar to `PrintWriter`
+			- writes to the response
+		- `session`
+		- `application` = `ServletContext`
+		- `config` = `ServletConfig`
+		- `pageContext`
+			- server specific featuress
+		- `page` = synonym for `this`
+		- `Exception`
+- 

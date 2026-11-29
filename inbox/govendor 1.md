@@ -1,0 +1,4 @@
+- Was a tool to vendor your dependencies 
+- `govendor` is disabled on [brew.sh](https://formulae.brew.sh/formula/govendor#default)
+	- See [docs.brew.sh](https://docs.brew.sh/Deprecating-Disabling-and-Removing-Formulae) for what this means
+		- TL;DR it cannot be used

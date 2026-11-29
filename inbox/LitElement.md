@@ -1,0 +1,1 @@
+- The default base class for creating custom web components with [[LitLibrary|Lit]].

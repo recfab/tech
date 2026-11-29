@@ -1,0 +1,87 @@
+---
+created: 2024-01-11T15:23:52-08:00
+url: https://www.youtube.com/watch?v=hvACEDjHQZE
+tags: 
+title: How to build a PromQL (Prometheus Query Language) (Article)
+---
+by Is It Observable
+
+- metric = "indicator"
+- exporter
+- types of values:
+	- string
+	- scalar
+	- instant vector
+	- range vector
+- instant vectors
+	- data at a point in time
+	- one value for a series
+	- if you aren't precise, it will be the last value
+	- example: `rate(cpu_memory_usage_total{host=myserver, type=applicationserver, namespace=test} [30s]`
+- function: `rate`
+- range vectors
+	- set of values between two timestamps
+- data types
+	- counter
+	- gauge
+	- histogram
+	- summary
+- counters are increasing only
+	- use for totals or metrics that only go up
+	- `rate` function is for counters
+		- `rate(counter_name [last period of time])`
+		- `rate(http_request_count [5s])` means http_request / second of last 5 seconds
+		- takes a range vector and returns instant vector
+	- if exporter restarts, it resets the counter
+- gauge
+	- for metrics that go up and down
+	- usually use aggregate functions
+	- `avg_over_time(http_response_time[5m])`
+- histogram
+	- "specify value for prettifying buckets"
+	- count values that fit into specific buckets
+	- there is a default set of buckets going from 0 to 10
+		- need to know min and max values to properly structure your buckets
+	- aggregate metrics like averages, percentiles
+	- gauge is for raw data
+	- `histogram_quantile(0.95, sum(rate(request_duration_buckets[5m])) by (le))`
+- summary
+	- similar to histograms
+	- need to calculate in the exporter
+		- cannot be aggregated
+	- useful when difficult to design the buckets ahead of time
+		- when need to collect a bunch of data and work it out later
+	- examples
+		- response times
+		- response size
+		- bytes exchanges
+		- I/O
+- Filtering
+	- ` = ` 
+	- `!=`
+	- ` =~` regex
+	- `!~` regex
+	- Cannot use empty string
+		- `http_requests_total{job=""}` is wrong
+		- instead, use `http_requests_total{job=~".+"}` to say it has at least one character
+	- range selector: `[time unit]`
+		- units
+			- `s`, `m`, `ms`, `h`, `d,` , `w`, `y`
+		- offsets
+			- `http_request_total offset 5m` = 5 minutes in the past
+		- modifier: `@` <=======
+			- `http_requests_total @ 1609746000`
+			- `rate(http_requests_total[5m] @ 1609746000)` = rate over last 5 minutes as of that time
+	- Operators
+		- Aggregation (take instant vector and returns instant vector)
+			- sum
+			- min
+			- max
+			- stddev
+			- avg
+			- quantile
+		- Binary
+		- functions
+- Tutorial
+	- at least for some of the standard kube metrics, counters often have `total` in the name, and histograms often have `bucket`
+	- 

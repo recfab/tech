@@ -1,0 +1,37 @@
+---
+tags:
+  - WotC
+  - Meetings
+---
+# 10:30 AM 🧪  Labbing with [[MarcialWhite|Marcial]] - Whirlwind tour of our [[Akamai]]
+
+- diagram: [akamai route tracing PLAT-1900](https://lucid.app/lucidchart/d9249781-f7a2-4b2a-bf64-dc26b6ce33de/edit?invitationId=inv_7d491b1f-e1c9-4a4f-90a1-86b5c4ed1c0e&page=0_0#)
+	- shows current state of DPS routes
+	- PLAT-2055 was same thing for King's inbound
+	- page 3 = event reservation service
+- "Wizards permiter"
+	- network perimeter is usually the edge of the network we're in, but we cross perimeter
+	- business case = the internet = wizards perimeter
+- `dig` = dns lookup tool
+- `.edgekey.net` = obfuscation, akamai thing, and what Akamai calls Akamai Edge
+- "KONA Site Defender"
+	- setup property that say I accept such and such edge key, go get content at so and so
+- "origin" is a load balancing term, often used with CDNs, but is general term
+- ideally, when have subdomains, e.g. `one.two.three.four.tld`
+	- `one` would be the record
+	- `two.three.four.tld` would be the zone
+- instead, `one.two.three` @ `four.tld`
+	- nested dns records
+	- means control of the record could exist at any one of the steps as you walk the DNS records
+- Akamai itself
+  - CDN > Properties
+	- "deployed to staging" on Akamai means hacking your workstations `/etc/hosts` file
+	- creating a property will create the `edgekey.net` dns, which you have to copy to your edge CNAME record
+	- DNS Solutions > Edge DNS = wizards dns management
+- "SAN" = "Subject Alternative Name"
+	- extra domains to be used on a cert
+	- used to be could only use cert with that one host (before TLS 1.1)
+	- there are good reasons to do this wizards avoided all of them
+	- CN = Common Name = primary dns record that you want to use TLS for
+- [x] Review branch `mew/akamai` [platform-infrastructure/infrastructure]
+- [x] setup Akamai CLI. Not sure if we're going to use it, but it can be useful or debugging

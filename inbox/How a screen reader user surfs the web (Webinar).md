@@ -1,0 +1,46 @@
+# How a Screen Reader User Surfs the Web
+
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/OUDV1gqs9GA?si=lR0739L0y3qm9lCk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+- Leoni Watson
+- Bruce Lawson from Smashing Magazine
+- using Jaws screen reader
+- browser creates accessibility tree when detects a screen reader
+- Common keyboard commands
+	- in most screen readers, `Ctrl` key stops it talking
+	- `R` key explores regions
+	- `H` key navigates by heading
+	- Cursor keys go line by line
+- Case study: Typeform website
+	- notifications in Typeform site are only hidden visually => confusing
+- Case study: BBC News (good, mostly)
+	- screen reader doesn't tell you when dynamic content changes
+- Case study: mass.gov (finding unemployment info)
+	- Popup asking to give feedback as dialog with gray, transparent background
+		- does not show to screen reader (at least not a first thing)
+	- Application mode - do not make unusual shortcuts and let browser handle it
+		- mass.gov in app mode is 0
+		- confusing menu - clicking a "link" in menu for unemployment
+		- `aria-role=application`
+- Prefer HTML5 elements over aria-roles
+	- HTML5 gives decent accessibility for free
+		- adding aria roles can make it worse
+	- test with multiple SRs
+	- Windows Narrator has a dev mode that blacks out everything except what the SR has selected
+		- => sighted devs cannot cheat
+- iOS/[[macOS]] - "Rotor" app
+	- lists of all links and heading
+	- every SR has something like this
+	- link text needs to make sense when taken outside context of page
+- accessibility api is how SRs interact with the browser
+- AOM - Accessibility Object Model
+- `B` key = buttons
+- `aria-pressed` indicate button is pressed. 
+	- does not exist in HTML
+- toggle buttons are notoriously hard
+- all browsers except edge support accessible summary/details
+- `aria-labeled-by` ties header to it's parent
+- SR users do not listen to everything
+	- listen to first few syllables to determine if relevant, like "skimming"
+- Q. how do you advertise to SR users which features a site has?
+	- e.g. if an article has a "listen now" button

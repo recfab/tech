@@ -1,0 +1,50 @@
+---
+created: 2024-11-19T16:16:15-08:00
+extracted_from: "[[2024-11-19]]"
+url: https://www.youtube.com/watch?v=5D3nUU1OVx8
+---
+
+- "nix lets you build any version of any software on any machine"
+- nixos.org
+	- General: will create new users and groups
+	- [[macOS]]: will create new partition on disk
+- Syntax overview
+	- Double-single-quote indicates multiline string
+	- arrays are like JSON but without commas
+	- Objects are like JSON but semicolon instead of comma, and equal instead of colons.
+		- these are called "attribute sets"
+	- functions defined with args and colon, followed by def
+		- can only take single param
+		- bare calls so no parens
+		- param default val with '?' operator
+		- let bindings to funcs
+	- everything is an expression
+	- 'with' expression in the 'in' part of a 'let ... in' will lift all attributes from an attribute set into the current scope
+		- inherit keyword does the same in a more controlled way
+- `import ./a.nix`
+- builtins
+- file paths are first class citizens with their own syntax
+	- can see full path by calling `builtin.toString`
+	- `/nix/store` content addressable immutable datastore
+- derivation
+	- basic fields
+		- name
+		- system
+		- builder (the compiler or whatever to use)
+		- args
+		- out: where nix looks for outputs
+	- all fields are available as environment variables e.g. `src = ...` -> `$src` in the example from the video
+		- if builder cannot take envvars, then can use bash as the builder and put miniscript in args
+	- `nix-store --realize` builds the derivation
+	- `nix-build ./a.nix` does the above and symlinks the result to `$PWD/result`
+- "pure" means relying only on things in the nix store and not on system stuff
+	- nixpkgs provides some of the common things out of the box
+		- has ~90k packages
+- remote binary caches
+	- Cachix
+- output should match [[Filesystem Hierarchy Standard]]
+- can use with rust: `pkgs.rustPlatform`
+- http://noogle.dev lets you search nixpkgs by function name
+- the manual covers pkgs.stddev
+- nix for dotfiles https://nix-community.github.io/home-manager/
+- guide: https://nixos.org/guides/nix-pills/ (pills = small chapters)

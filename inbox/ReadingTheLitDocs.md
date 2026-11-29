@@ -1,0 +1,120 @@
+---
+created: 2024-09-03T17:12:47-07:00
+day: "[[2024-09-03]]"
+tags:
+---
+The documentation for [[LitLibrary|Lit]].
+
+## Defining https://lit.dev/docs/components/defining/
+- Lit components are standard WebComponents
+- properties are reactive and will trigger re-render
+- When using TypeScript, there are some helpful decorators
+	- `@customElement` is shorthand for `customElements.define`
+	- `@property` is shorthand for defining elements in `static get properties() {...}`
+- LitElement inherits from ReactiveElement which inherits from HTMLElement
+## Rendering  https://lit.dev/docs/components/rendering/
+- use the `render` method to define the template
+	- use TaggedTemplateLiterals with the `html` tag 
+		- creates a TemplateResult object
+	- can also return anything that lit can render as child of HTML element
+		- primitives
+		- DOM notes
+		- "the sentinel values `nothing` and `noChange`"
+		- Iterables of the above
+	- should be deterministic
+## Properties https://lit.dev/docs/components/properties/
+- docs say to use properties to handle state but I also saw a `@state` decorator in one of the examples. What's that about?
+	- treat public properties as input i.e. as part of the component's API
+	- a component shouldn't change its own properties except due to user input and show dispatch and event to notify the parent component
+	- there are also internal reactive properties. That's what the `@state` decorator is for
+		- they don't have corresponding attributes
+		- use `private` or `protected` for TypeScript
+		- when using Javascript the corresponding entry in the `properties` static field should have `{attribute: false}`
+		- being reactive, they still trigger re-render
+- class fields will hide the corresponding property, so avoid them. Instead, use prototype fields by setting them in the constructor
+- when defining properties, you can use the following options (either as an arg to the decorator, or as the mapped value in the properties object)
+	- `attribute` - has an attribute and is part of the public API of the component
+		- default is `true`
+	- `converter`: attribute <-> property
+		- default = use default attribute converter
+		- there are further docs on attribute converters
+	- `hasChanged` lets you define a function that determines if the new value represents a change
+		- default is a strict inequality check
+	- `noAccessor` prevents generating property accessor
+		- default false
+		- I don't understand enough about TypeScript to grok why you would use this
+		- docs say it's rarely necessary anyway
+	- `reflect` (boolean, default false) determines whether changes to the property are reflected in the attribute
+		- more about what this means is covered later
+	- `state` designates the property as internal reactive state
+		- equiv of `@state` decorator
+		- is this any different from `attribite: false` ?
+	- `type` handle conversion the input string value to the correct type
+		- default is `String`
+		- used by Lit for runtime serialization/deserialization, not for type checking
+		- default converter handles attribute -> property
+			- String: noop
+			- Number: `Number(value)`
+			- Boolean: presence = true, missing = false
+			- Array: JSON.parse
+			- Object: JSON.parse
+		- reflecting property -> attribute
+			- Strings are straight forward when not null
+			- null or undefined will remove the attribute
+			- for Booleans: truthiness -> presence of attribute
+			- Arrays and Objects: JSON.stringify
+- Internal reactive state properties only support the `hasChanged` field
+- Changing the contents of an array or object property will not trigger a re-render because the array or object itself hasn't changed
+	- either use an immutable data pattern where changes create a copy of the data, with the change, rather than modifying directly, or use `requestUpdate()`
+		- calling requestUpdate only triggers for the current component, not the whole tree
+- by default, you set the attribute and the property will change, but you can also "reflect" changes in the other direction
+	- must convert to a string
+- attribute names will be the lowercase version of the property name, unless you override with `{ attribute: 'my-name' }`
+- custom converters can object with keys `{fromAttribute, toAttribute }` or a function (which is treated as fromAttribute)
+	- if return null/undefined -> remove attr
+- booleans: because the presence of an HTML attr corresponds to true, you must set the default value of the property to false
+	- if that doesn't work, flip the property e.g. `disabled` in HTML
+- reflecting properties to attributes
+	- avoid reflecting object/array properties => serialization of large objects -> perf issues
+	- allows writing css that targets those attrs for simple, standalone components that don't have a parent component
+	- use sparingly
+- can create custom accessors by setting `@property` on a set function
+	- usually not necessary
+	- for computed values, prefer `willUpdate` instead
+	- if you don't specify a custom accessor, Lit creates accessors by default, even if super class defines them. use `noAccessor` to override this
+## Styles https://lit.dev/docs/components/styles/
+- To style your component, use the `css` template tag in the `styles` static class field (either a single TaggedTemplateLiteral or an array of them)
+	- applies to all instances
+	- the css tag only permits other css tags or numbers (to avoid running malicious code)
+		- unless you use the `unsafeCss` function
+	- share styles among components by writing a module that exports css tagged styles
+	- the component is called the _host element_ in the shadow tree and can be targeted in styles with `:host` or `:host(selector)` (the pseudo function version only matches when the selector also matches)
+- The section on styling children components are a bit complicated. I'll need to mess with it to truly understand how it works. The section on ShadowDOM covers it later
+	- you need to use a `<slot>` element, which acts as a placeholder in the shadowdom for child elements
+	- You can target these slots with `::slotted(selector)` pseudo element
+		- this only works for children put directly in the slot, not children of that element
+	- children can be targeted by css from outside the ShadowTree, so these are the default styles
+- Recommended method for styling components is the `styles` static class field
+	- being static class fields, they are evaluated once per class
+- if you need to style per-instance, there are a couple of ways to do it
+	- a style element in the render function
+		- there is a due to limitations of the ShadyCSS polyfill, evaluating expressions in a style element are really inefficient. Separate the styles that change per instance to reduce this perf issue
+	- not recommended: external stylesheet
+		- do this by putting a link element in the render function
+		- ShadyCSS doesn't support them
+		- can cause "FOUC" (FlashOfUnstyledContent)
+		- href is relative to the main document which makes using it for reusable compoentns, where you don't know how they'll be used, difficult
+- Alternatively, use the `classMap` and `styleMap` directives to make styling dynamic
+- You can create themeable elements using CSS inheritance
+	- custom CSS properties are always inherited i.e. `--custom-property-name` which allows configuring the styles from outside the ShadowTree
+## Lifecycle https://lit.dev/docs/components/lifecycle/
+- constructor()
+- connectedCallback() is called when the element is added to the DOM
+	- use case: hook up event listeners to external elements e.g. keydown on the window
+- disconnectedCallback() is called when the element is removed from the DOM
+	- pauses the reactive update cycle
+	- use case: undo anything you did in connectedCallback()
+- attributeChangedCallback() is called when an "observed attribute" is changed
+	- no use cases given. docs say you rarely need to override this
+- adoptedCallback() is called when the component is moved to another document
+	- I don't even know how to do that and it says you rarely need this anyway

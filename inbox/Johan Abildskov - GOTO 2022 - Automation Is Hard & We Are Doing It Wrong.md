@@ -1,0 +1,64 @@
+# Automation Is Hard & We Are Doing It Wrong by Johan Abildskov - GOTO (2022)
+
+- presenter: Johan Abildskov
+- presented at GOTO 2022
+- https://www.youtube.com/watch?v=JU5niXIrK3Y
+
+## Notes
+
+- CALMS
+	- CULTURE
+	- AUTOMATION
+	- LEAN
+	- MEASURING
+	- SHARING
+- definition of DevOps depends on what they're trying to sell you
+- "Focus on reality instead of opinion"
+- humans are the constraining factor. not ideas, not resources
+	- "I've never seen a team run out of things to do"
+- DevOps promise: do not have to make the trade off between speed and stability
+- [[Forsgren, et al 2018 - Accelerate|Accelerate]]
+	- provides arguments for devs to take to biz to justify working on non-feature-reqs
+- ["] "Automation is not a luxury: it is permission to play"
+- Customers don't care about paying for standup, so why do we basically let them decide whether we unit test our code or not?
+	- it's actually hard to get customers to install a new version
+	- they don't care about "Improvement Mondays"
+	- "You can fix tech after the next sprint" will always be "after the next sprint"
+- ["] "Industry and technology doesn't matter. Architecture does." -- Nicole Forsgren, Ph.d
+- ["] For each desired change, make the change easy (warning, this may be hard), then make the easy change" -- Kent Beck (I think this is from the TDD book)
+- distinction
+	- our software needs to be performant and solve the customers problem
+	- our code needs to be easy to change
+- KISS vs KICKME principles
+	- KISS = Keep it simple, stupid
+	- KICKME = Keep it complex, keep me employed
+- ["] Automating simple things is simple. Automating complex things might be impossible*. (* while retaining sanity) -- Johan Abildskov
+- Testing still matters, but testing automation is hard
+	- perhaps approval testing helps here
+- documentation still matters
+- automation must be in version control
+	- no emailing scripts, or attaching to slack messages
+	- apply same software engineering principles to everything we build
+- NIH (Not Invented Here) Syndrome and the IKEA Effect "We love it more if we made it ourselves"
+- Some useful practices
+	- automation is living software
+	- version control
+	- documented
+	- tested
+	- monitor progress
+	- have circuit breakers
+		- alert on active circuit breaker
+		- alert on stale circuit breaker override
+- Be idempotent
+	- Declarative: "There should be 3 servers", when there are 4 result in "Remove a server"
+	- Procedural: But that is not the same as "Remove a server", without additional checks
+- Extracted to [[jevons-paradox|Jevons Paradox]]
+- Sometimes, automation may actually increase the amount of manual work
+	- However, it is often a different type of manual work
+	- And often this increase is the result of getting the automation up and running (i.e. tech debt) that should be cleaned up
+- Corollary to "There is no silver bullet": "There might be a silver bullet but I doubt that all your problems are werewolf-shaped"
+- ["] "There is nothing so useless as doing efficiently that which should not be done at all." -- Peter Drucker
+- key takeaways
+	- automation is software
+	- automation is more than cost-down
+	- make automatability a first class citizen

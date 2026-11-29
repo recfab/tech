@@ -1,0 +1,41 @@
+# To Microservices and Back Again
+
+- [[Alexandra Noonan]] (gh: `@anoonan`); Segment
+- June 17, 2020
+
+- Trade offs - don't magically solve issues in current SDLC
+- data pipelines
+	- json payload
+	- ~100k events/sec sourced from customers
+- analytics tools e.g. many tools from google or salesforce
+- segment provides a single API
+- [[Monolith]]
+	- tradeoffs: low operational overhead
+- destination APIs expect specific format
+	- segment transforms internal format to dest format
+- retryable vs non-retryable errors
+  - e.g.
+    - `429 Too Many Requests` = retryable
+    - `400 Bad Request` = non-retryable
+- head of line blocking
+	- queue blocked by first item
+- trade off: environment isolation (microservices > monolith)
+- ~10% destination requests fail with retryable error
+	- e.g. customer impact: waiting for salesforce, even if that customer doesn't use Salesforce
+- 2014: Switch to [[Microservices]]
+- queue per destination, backed by a destination worker
+	- not all destinations accept JSON
+	- not all dests give responses that respect HTTP codes
+- initially: [[Monorepo]] -> test failures in one service prevent MR for another service to pass without fixing first
+- trade-off (ms > monolith): out of box observability/visibility
+	- meaning: look at metrics, always know which service is misbehaving
+- more destinations => more repos
+	- lots of similar transform rules
+	- => shared libs
+- however, bug in shared lib requires updating all consumers
+	- => so cumbersome: either don't touch the lib, or do only "relevant" services => lib versions diverge
+- 2017
+- burden of  ops overheard outweighed all the benefits
+- "centrifuge" + single destination worker
+- "traffic recorder"
+	- similar to [[Pact Flow]]

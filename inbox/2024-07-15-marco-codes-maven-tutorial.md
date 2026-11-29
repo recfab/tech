@@ -1,0 +1,66 @@
+---
+created: 2024-07-15T16:49:09-07:00
+title: '"Maven Tutorial - Crash Course" by Marco Codes (2022)'
+tags:
+aliases:
+url: https://www.youtube.com/watch?v=Xatr8AZLOsE
+---
+- References: https://docs.google.com/document/d/1Y-bJSWGyrRESM71MQuCFoYcABlyKwWZulGoYvBu5RRQ/edit
+- [[2025-07-02-apache-maven]] projects have `pom.xml` and a `src` folder
+	- This has subfolders `main/<lang>` and `test/<lang>`
+	- for example, `main/java` or `main/kotlin`
+- Installing maven
+	- `brew install maven`
+	- download from Apache website
+		- extract the zip
+		- add `bin` to PATH
+- `mvn wrapper:wrapper`
+	- adds `mvnw` and `mvnw.cmd` files to your project
+	- now mvn doesn't have to be installed ahead of time
+	- [[IntelliJ|IntelliJ]] will used mvnw if it's there
+- `mvn validate` determine if is valid mvn project
+- `pom.xml`
+	- `groupId` + `artifactId` identify your library
+	- `version`: default = `1.0-SNAPSHOT`
+		- SNAPSHOT means WIP version, not released version
+	- `properties` tag
+		- some subtags configure maven e.g. `maven.compiler.source` and `maven.compiler.target` which specify Java versions
+	- `build` tag
+		- can specify plugins
+	- `dependencies` tag
+		- `dependency` element 
+			- has same `groupId`, `artifictID` and `version` tags as at the top level
+			- sometimes there is a `scope` tag which
+				- `compile` is the default
+				- `test` means only need when running tests
+				- [-] See https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#Dependency_Scope for the available Maven scopes
+			- https://search.maven.org
+			- Can set [[IntelliJ]] to automatically reload dependencies or do so on demand
+				- there is a hotkey for this as well, `ctrl-shift-O`
+			- Can search dependencies from within the pom.xml file
+- Commands: 
+	- `mvn clean`
+		- deletes the `target` folder
+	- `mvn compile`
+		- compiles .java into .class and puts them in `target`
+	- `mvn test` depends on `mvn compile`
+		- looks in `src/test/java`
+		- autoruns `mvn testCompile` to compile the test code
+		- rujs the tests with `maven-surfire-plugin`
+	- `mvn package` depends on `compile` and `test`
+		- puts classes into `.jar` file
+	- `mvn install` depends on `package`
+		- adds to local maven repository, `~/.m2/repository` with subpaths based on groupId and artifactId
+		- e.g. `C:\Users\screencasts\.m2\repository\com\jetbrains\marco\maven-tutorial\1.0-SNAPSHOT\`
+			- `maven-tutorial-1.0-SNAPSHOT.jar`
+			- `maven-tutorial-1.0-SNAPSHOT.pom`
+		- Whenever maven downloads dependencies, it adds it to the `.m2` directory
+- `src/main/resources` and `src/test/resources`
+- Example so far has included only 1 "maven module"
+- When have multiple modules
+	- pom.xml has `<packaging>pom</packaging>` and will not produce a jar file
+		- modules have `<packaging>jar</packaging>`
+	- rather than `src` at the root you specify `<modules>` tag where each subtag corresponds to subfolders, each with their own `pom.xml`
+	- dependencies defined in the parent are inherited by the children
+	- can define deps between submodules the same way as regular deps and maven will compile them in the right order
+		- `<version>${project.version}</version>`
